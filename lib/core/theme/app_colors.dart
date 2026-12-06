@@ -6,6 +6,9 @@ abstract final class AppColors {
   static const background = Colors.white;
   static const surfaceMuted = Color(0xFFF3F3F3);
 
+  /// Text and icons on a primary (purple) background.
+  static const onPrimary = Colors.white;
+
   static const textPrimary = Color(0xFF111111);
   static const textSecondary = Color(0xFF8A8A8A);
 

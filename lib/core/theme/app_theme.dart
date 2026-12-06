@@ -22,5 +22,15 @@ abstract final class AppTheme {
         ),
       ),
     ),
+    // Pill-shaped option chips with a purple selected state, like the
+    // onboarding "Step 1 / Step 2" screens of the design.
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        selectedBackgroundColor: AppColors.primary,
+        selectedForegroundColor: AppColors.onPrimary,
+        foregroundColor: AppColors.textPrimary,
+        shape: const StadiumBorder(),
+      ),
+    ),
   );
 }

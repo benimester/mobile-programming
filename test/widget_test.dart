@@ -9,29 +9,7 @@ import 'package:mobile/features/recipes/models/recipe.dart';
 import 'package:mobile/features/recipes/providers/recipe_providers.dart';
 import 'package:mobile/main.dart';
 
-/// Stands in for the real repository, so widget tests never hit the network.
-/// [results] is consumed one call at a time: a `List<Recipe>` or an exception.
-class FakeRecipeRepository implements RecipeRepository {
-  FakeRecipeRepository(this.results);
-
-  final List<Object> results;
-
-  @override
-  Future<List<Recipe>> getRecipes() async {
-    final next = results.length > 1 ? results.removeAt(0) : results.first;
-    if (next is Exception) throw next;
-    return next as List<Recipe>;
-  }
-}
-
-const _salad = Recipe(
-  id: '1',
-  title: 'Sesame Chicken Salad',
-  category: 'Chicken',
-  area: 'Japanese',
-  imageUrl: '',
-  ingredients: [Ingredient('Chicken breasts', '250g')],
-);
+import 'helpers/fakes.dart';
 
 Future<void> _pumpApp(
   WidgetTester tester,
@@ -65,7 +43,7 @@ void main() {
     await _pumpApp(
       tester,
       FakeRecipeRepository([
-        [_salad],
+        [salad],
       ]),
     );
     expect(find.text("Today's Progress"), findsOneWidget);
@@ -88,7 +66,7 @@ void main() {
       tester,
       FakeRecipeRepository([
         const RecipeException('No internet connection.'),
-        [_salad],
+        [salad],
       ]),
     );
     expect(find.text('No internet connection.'), findsOneWidget);
@@ -109,7 +87,7 @@ void main() {
     await _pumpApp(
       tester,
       FakeRecipeRepository([
-        [_salad],
+        [salad],
       ]),
     );
 

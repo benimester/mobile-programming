@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 // it composes them into tabs, so it sits above the features.
 import '../features/favorites/presentation/favorites_screen.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/meal_plan/presentation/meal_plan_screen.dart';
 import 'theme/app_colors.dart';
 
 /// The app frame: bottom navigation + the screen of the selected tab.
@@ -18,8 +19,8 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
-  // Grocery List and Chat (index 2, 3) are not built yet.
-  static const _tabs = [HomeScreen(), FavoritesScreen()];
+  // Grocery List (index 3) is not built yet (final project: shopping list).
+  static const _tabs = [HomeScreen(), MealPlanScreen(), FavoritesScreen()];
 
   void _onTabTapped(int index) {
     if (index >= _tabs.length) return; // placeholder tab, ignore
@@ -29,7 +30,8 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // IndexedStack keeps both tabs alive, so scroll positions are kept.
+      // IndexedStack keeps every tab alive, so scroll positions and the
+      // meal plan form's values are kept when switching tabs.
       body: IndexedStack(index: _index, children: _tabs),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
@@ -42,7 +44,11 @@ class _AppShellState extends State<AppShell> {
             icon: Icon(Icons.wb_sunny_outlined),
             label: 'Today',
           ),
-          // Replaces the design's "Meal Plan" tab for sprint 2.
+          // Where the Figma design has it.
+          BottomNavigationBarItem(
+            icon: Icon(Icons.restaurant_menu),
+            label: 'Meal Plan',
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite_border),
             activeIcon: Icon(Icons.favorite),
@@ -51,10 +57,6 @@ class _AppShellState extends State<AppShell> {
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_basket_outlined),
             label: 'Grocery List',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.chat_bubble_outline),
-            label: 'Chat',
           ),
         ],
       ),
