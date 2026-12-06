@@ -1,0 +1,14 @@
+{
+  "name": "meal-planner-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tiny backend that keeps the Groq API key off the phone and generates meal plans.",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "groq-sdk": "^1.6.0"
+  }
+}
